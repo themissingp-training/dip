@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>The Missing P: three homepage designs</title><meta name="robots" content="noindex">
+<meta name="claude:search" content="Three homepage design options for The Missing P, a corporate training company: Spotlight, Fresh and 3D. Buttons switch between the designs and between laptop and mobile views.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Pop;font-weight:600;src:url(a/poppins-latin-600-normal.woff2) format("woff2")}
+*{box-sizing:border-box}html,body{height:100%}body{margin:0;color-scheme:light;background:#dfe5ee;color:#0c1a33;font:600 15px/1.3 Pop,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+.bar{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;align-items:center;padding:10px 16px;background:#fff}
+.g{display:flex;gap:4px;background:#e8edf5;border-radius:12px;padding:4px}
+button{font:inherit;color:#0c1a33;border:0;background:none;border-radius:9px;min-height:44px;padding:0 16px;cursor:pointer;white-space:nowrap}
+button[aria-pressed=true]{background:#023e8a;color:#fff}button:focus-visible{outline:3px solid #ffb703;outline-offset:1px}
+#stage{flex:1;min-height:0;position:relative;overflow:hidden}iframe{position:absolute;top:0;left:0;border:0;background:#fff;transform-origin:0 0}
+@media(max-width:480px){.bar{padding:8px;justify-content:center}button{padding:0 12px;font-size:14px}}
+</style></head><body>
+<div class="bar"><div class="g" role="group" aria-label="Design"><button data-d="spotlight">1. Spotlight</button><button data-d="fresh">2. Fresh</button><button data-d="3d">3. 3D</button></div>
+<div class="g" role="group" aria-label="Screen size"><button data-v="laptop">Laptop</button><button data-v="mobile">Mobile</button></div></div>
+<div id="stage"><iframe id="f" title="Homepage design"></iframe></div>
+<script>{
+const N=['spotlight','fresh','3d'],f=document.getElementById('f'),s=document.getElementById('stage');let d='',v=innerWidth<600?'mobile':'laptop';
+const fit=()=>{const W=s.clientWidth,H=s.clientHeight,w=v==='mobile'?390:1440,k=v==='mobile'?Math.min(1,W/w):W/w;f.style.width=w+'px';f.style.height=H/k+'px';f.style.transform=`scale(${k})`;f.style.left=Math.max(0,(W-w*k)/2)+'px'};
+const paint=()=>{document.querySelectorAll('[data-d]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===d));document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));fit()};
+const go=()=>{const h=location.hash.slice(1).replace('option-','');const n=N.includes(h)?h:'spotlight';if(n!==d){d=n;f.src=d+'.html'}paint()};
+document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{location.hash='option-'+b.dataset.d;go()});
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{v=b.dataset.v;paint()});
+addEventListener('hashchange',go);const ro=new ResizeObserver(fit);ro.observe(s);go();
+}</script></body></html>
