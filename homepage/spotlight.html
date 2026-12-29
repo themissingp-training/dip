@@ -65,6 +65,7 @@ const c=document.querySelector('.gl canvas');if(c&&window.THREE&&window.TMPScene
 
 const q=s=>document.querySelector(s),qa=s=>[...document.querySelectorAll(s)];
 if(q('#po')&&window.TMPProgram){try{prog=window.TMPProgram(q('#po'))}catch(e){q('#po').remove()}}
+if(q('#orb')&&window.TMPOrbit){try{window.TMPOrbit(q('#orb'),qa('.chip'));q('.pf').remove()}catch(e){q('#orb').remove()}}
 // results: Day 1 to Day 2
 const D=[{d:[[45, 63], [45, 82], [72, 90], [60, 100], [57, 85], [68, 96], [40, 89], [81, 95], [49, 83], [51, 74], [35, 89], [51, 69], [57, 84], [52, 72]],n:'14 participants of Delivering Impactful Presentations, by their own scoring.'},{d:[[78, 99], [85, 99], [86, 90], [10, 100], [95, 100], [75, 82], [79, 84], [90, 100], [100, 100], [71, 87], [40, 79], [86, 95], [62, 100], [78, 90], [98, 99]],n:'15 Faysal Bank internal trainers, first session and final session, November 2025.'}];
 let set=0,bars3=null,anim=0;const rg=q('#day'),RS=q('.rs');
@@ -72,7 +73,8 @@ if(q('#c3')&&window.TMPBars){try{bars3=window.TMPBars(q('#c3'))}catch(e){}}
 const avg=(a,k)=>a.reduce((s,p)=>s+p[k],0)/a.length;
 const show=()=>{const t=rg.value/100,d=D[set].d,a=avg(d,0),b=avg(d,1),m=a+(b-a)*t;q('#avg').textContent=m.toFixed(1);q('#gain').textContent='+'+Math.round((m/a-1)*100)+'%';rg.style.setProperty('--p',rg.value+'%');RS.classList.toggle('won',t>.5);q('#rnote').textContent=D[set].n;
  qa('#chart>i').forEach((e,i)=>{const p=d[i];e.hidden=!p;if(!p)return;const v=p[0]+(p[1]-p[0])*t,k=e.closest('.bars')?'height':'width';e.children[0].style[k]=p[0]+'%';e.children[1].style[k]=v+'%';if(e.children[2])e.children[2].style.left=v+'%'});
- if(bars3)bars3(d,t)};
+ if(bars3)bars3(d,t);
+ const R=q('#rad');if(R){q('#ravg').textContent=m.toFixed(1);const n=d.length,L=(v,i,c,w)=>{const a=i/n*Math.PI*2-Math.PI/2,r0=74,r=r0+v*1.18;return `<line x1="${Math.cos(a)*r0}" y1="${Math.sin(a)*r0}" x2="${Math.cos(a)*r}" y2="${Math.sin(a)*r}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`};R.innerHTML='<circle r="192" fill="none" stroke="#ffffff30"/><circle r="133" fill="none" stroke="#ffffff1c"/>'+d.map((p,i)=>L(p[0]+(p[1]-p[0])*t,i,'#f4b63f',13)+L(p[0],i,'#5f8df5',13)).join('')}};
 const play=()=>{cancelAnimationFrame(anim);if(matchMedia('(prefers-reduced-motion: reduce)').matches){rg.value=100;show();return}rg.value=0;show();let t0=0;const f=n=>{t0=t0||n;const t=Math.max(0,Math.min(1,(n-t0-900)/2600));rg.value=100*(t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2);show();if(t<1)anim=requestAnimationFrame(f)};anim=requestAnimationFrame(f)};
 rg.addEventListener('input',()=>{cancelAnimationFrame(anim);show()});
 qa('[data-set]').forEach(b=>b.addEventListener('click',()=>{set=+b.dataset.set;qa('[data-set]').forEach(x=>x.setAttribute('aria-pressed',x===b));play()}));
@@ -86,7 +88,7 @@ const upd=()=>{const L=['Hello, I would like to plan a training for our team.','
 F.addEventListener('input',upd);F.addEventListener('submit',e=>e.preventDefault());
 q('#send').addEventListener('click',e=>{const m=[['#fn','your name'],['#fo','your organisation']].find(x=>!q(x[0]).value.trim());if(m){e.preventDefault();err(2,'Please add '+m[1]+'.');q(m[0]).focus()}else{err(2,'');upd()}});
 // 3D page: cards lean towards the pointer, objects drift as you scroll
-if(q('.fl')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+if(q('.tilt')&&q('#po')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
  qa('.tilt').forEach(c=>{c.addEventListener('pointermove',e=>{const b=c.getBoundingClientRect();c.style.setProperty('--ry',((e.clientX-b.left)/b.width-.5)*16+'deg');c.style.setProperty('--rx',-((e.clientY-b.top)/b.height-.5)*12+'deg')});c.addEventListener('pointerleave',()=>{c.style.setProperty('--ry','0deg');c.style.setProperty('--rx','0deg')})});
  const dr=()=>qa('.fl').forEach(e=>{const b=e.parentElement.getBoundingClientRect();e.style.setProperty('--y',Math.max(-34,Math.min(34,(b.top+b.height/2-innerHeight/2)*+e.dataset.sp)).toFixed(1))});addEventListener('scroll',dr,{passive:true});dr()}
 }</script></body></html>
